@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChocoLane</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h2 class="logo">🍫 ChocoLane</h2>
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('shop')">Shop</a>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('contact')">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <input type="text" id="searchInput" placeholder="Search..." onkeyup="searchProduct(this.value)" onchange="searchProduct(this.value)" list="product-suggestions" autocomplete="off">
+    <datalist id="product-suggestions">
+      <option value="Milk Chocolate"></option>
+      <option value="Dark Chocolate"></option>
+      <option value="White Chocolate"></option>
+      <option value="Nut Chocolate"></option>
+      <option value="Fruit & Nut Chocolate"></option>
+      <option value="Crunchy Chocolate"></option>
+      <option value="Mint Chocolate"></option>
+      <option value="Strawberry Chocolate"></option>
+      <option value="Orange Chocolate"></option>
+      <option value="Coffee Chocolate"></option>
+      <option value="Stuffed Chocolate"></option>
+      <option value="Chocolate Truffles"></option>
+      <option value="Chocolate Fudge"></option>
+      <option value="Chocolate Bark"></option>
+    </datalist>
+    <button onclick="openAuth()">Login</button>
+    <button onclick="toggleCart()">🛒 <span id="cart-count">0</span></button>
+  </div>
+</header>
+
+
+<section id="home" class="page active">
+  <section class="hero">
+      <div class="hero-content">
+          <h1>Luxury Handmade Chocolates</h1>
+          <p>Flat 30% OFF on Premium Collection</p>
+          <button onclick="showSection('shop')">Shop Now</button>
+      </div>
+  </section>
+
+  <div id="home-features" class="features">
+    <div class="feature">
+      <i class="fa-solid fa-truck"></i>
+      <h3>FREE SHIPPING</h3>
+      <p>For all order over R99</p>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-box"></i>
+      <h3>DELIVERY ON TIME</h3>
+      <p>Definition and measurement</p>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-credit-card"></i>
+      <h3>SECURE PAYMENT</h3>
+      <p>100% secure payment</p>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="page">
+  <div class="shop-controls">
+    <select onchange="filterCategory(this.value)">
+      <option value="all">All</option>
+      <option value="Milk Chocolate,Dark Chocolate,White Chocolate">Basic Homemade Chocolate Types</option>
+      <option value="Nut Chocolate,Fruit & Nut Chocolate,Crunchy Chocolate,Mint Chocolate">Nut & Crunchy Chocolates</option>
+      <option value="Strawberry Chocolate,Orange Chocolate,Coffee Chocolate">Flavoured Homemade Chocolates</option>
+      <option value="Stuffed Chocolate,Chocolate Truffles,Chocolate Fudge,Chocolate Bark">Filled & Special Chocolates</option>
+    </select>
+
+    <select onchange="sortPrice(this.value)">
+      <option value="">Sort</option>
+      <option value="low">Low to High</option>
+      <option value="high">High to Low</option>
+    </select>
+  </div>
+
+  <div id="product-list" class="products"></div>
+</section>
+
+<section id="about" class="page">
+  <div class="about-content">
+    <!-- Hero Section -->
+    <div class="about-hero">
+      <h1>About ChocoLane</h1>
+      <p class="tagline">Crafting Premium Handmade Chocolates Since 2018</p>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="about-section">
+      <h2>Our Mission</h2>
+      <p>At ChocoLane, we believe chocolate should be more than just sweet indulgence — it should be an experience of pure joy and quality. We're dedicated to creating premium handmade chocolates using 100% natural ingredients, sustainable sourcing, and traditional artisanal techniques that have been perfected over generations.</p>
+    </div>
+
+    <!-- Our Story -->
+    <div class="about-section">
+      <h2>Our Story</h2>
+      <p>Founded in 2018 by chocolate enthusiast Priya Sharma, ChocoLane started as a small home-based chocolate workshop with a simple vision: to bring authentic, handcrafted chocolates to chocolate lovers everywhere. What began as a weekend passion has grown into a beloved brand trusted by thousands of customers across the country.</p>
+      <p>Every batch of ChocoLane chocolate is made with love, care, and attention to detail. We source premium cocoa from ethical suppliers, blend natural flavors, and craft each piece by hand to ensure consistent quality and exceptional taste.</p>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="about-section">
+      <h2>Why Choose ChocoLane?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fa-solid fa-leaf"></i>
+          <h4>100% Natural</h4>
+          <p>No artificial colors, no harmful chemicals — only pure, natural ingredients in every piece.</p>
+        </div>
+        <div class="why-card">
+          <i class="fa-solid fa-hand-fist"></i>
+          <h4>Handcrafted</h4>
+          <p>Each chocolate is lovingly made by skilled artisans using traditional techniques.</p>
+        </div>
+        <div class="why-card">
+          <i class="fa-solid fa-globe"></i>
+          <h4>Sustainable</h4>
+          <p>We source ethically and support fair-trade practices with our cocoa suppliers.</p>
+        </div>
+        <div class="why-card">
+          <i class="fa-solid fa-star"></i>
+          <h4>Premium Quality</h4>
+          <p>We never compromise on quality — every piece is tested and perfected.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Process -->
+    <div class="about-section">
+      <h2>Our Chocolate-Making Process</h2>
+      <div class="process-timeline">
+        <div class="process-step">
+          <span class="step-num">1</span>
+          <h4>Ingredient Selection</h4>
+          <p>We carefully choose premium cocoa, natural sweeteners, and pure cocoa butter from trusted suppliers.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">2</span>
+          <h4>Roasting & Blending</h4>
+          <p>Raw cocoa is roasted to perfection and blended with natural flavors to create our signature taste.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">3</span>
+          <h4>Tempering</h4>
+          <p>Melted chocolate is carefully tempered to achieve the perfect snap and smooth finish.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">4</span>
+          <h4>Hand-Crafting</h4>
+          <p>Each chocolate is poured, shaped, and filled by hand with dedication and precision.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">5</span>
+          <h4>Quality Check</h4>
+          <p>Every piece undergoes rigorous testing for taste, texture, and safety before packing.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">6</span>
+          <h4>Hygienic Packing</h4>
+          <p>Packed with care in eco-friendly materials to ensure freshness from factory to doorstep.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Values -->
+    <div class="about-section">
+      <h2>Our Core Values</h2>
+      <div class="values-list">
+        <div class="value-item">
+          <h4>🎯 Excellence</h4>
+          <p>We pursue perfection in every batch, every flavor, and every customer interaction.</p>
+        </div>
+        <div class="value-item">
+          <h4>♻️ Sustainability</h4>
+          <p>We care for our planet through ethical sourcing and eco-friendly practices.</p>
+        </div>
+        <div class="value-item">
+          <h4>❤️ Authenticity</h4>
+          <p>We stay true to traditional chocolate-making and never cut corners.</p>
+        </div>
+        <div class="value-item">
+          <h4>🤝 Community</h4>
+          <p>We support our customers, suppliers, and local communities with integrity and respect.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Love -->
+    <div class="about-section">
+      <h2>Loved by Customers</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p class="quote">"The finest chocolate I've ever tasted. The quality is unmatched!"</p>
+          <p class="author">— Anjali M.</p>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"Fresh, delicious, and truly handmade. Worth every penny!"</p>
+          <p class="author">— Rajesh K.</p>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"Perfect gift option. Customers love the premium packaging and taste."</p>
+          <p class="author">— Prerna V.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="about-cta">
+      <h2>Experience the ChocoLane Difference</h2>
+      <p>Taste the passion, feel the quality, enjoy the luxury.</p>
+      <button onclick="showSection('shop')" class="cta-btn">Shop Now</button>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="page">
+  <div class="contact-content">
+
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p class="lead">We'd love to hear from you! Reach out with any questions or feedback.</p>
+      
+      <div class="info-grid">
+        <div class="info-card">
+          <i class="fa-solid fa-envelope"></i>
+          <h4>Email</h4>
+          <p><a href="mailto:support@chocolane.com">support@chocolane.com</a></p>
+          <p><a href="mailto:orders@chocolane.com">orders@chocolane.com</a></p>
+        </div>
+        
+        <div class="info-card">
+          <i class="fa-solid fa-phone"></i>
+          <h4>Phone</h4>
+          <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+          <p>Mon-Sat: 10AM - 6PM IST</p>
+        </div>
+        
+        <div class="info-card">
+          <i class="fa-solid fa-location-dot"></i>
+          <h4>Address</h4>
+          <p>123 Cocoa Lane, pune City</p>
+          <p>pune-mumbai, Maharashtra 400001</p>
+        </div>
+        
+        <div class="info-card">
+          <i class="fa-solid fa-clock"></i>
+          <h4>Working Hours</h4>
+          <p>Monday - Saturday: 10AM - 6PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h3>Send us a Message</h3>
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+          <input type="text" id="contactName" placeholder="Your Name" required>
+          <input type="email" id="contactEmail" placeholder="Your Email" required>
+          <input type="text" id="contactSubject" placeholder="Subject" required>
+          <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit" class="contact-btn">Send Message</button>
+          <span id="contactStatus" style="display:none;color:green;margin-top:10px;font-weight:bold;">Message sent successfully!</span>
+        </form>
+      </div>
+    </div>
+
+    
+ 
+</section>
+
+<!-- CART -->
+<div id="cart" class="cart">
+  <h3>Your Cart</h3>
+  <ul id="cart-items"></ul>
+  <h4>Total: ₹<span id="cart-total">0</span></h4>
+  <button onclick="toggleCart()">Close</button>
+</div>
+
+<!-- LOGIN -->
+<div id="auth" class="auth">
+  <h3>Login / Signup</h3>
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Submit</button>
+  <button onclick="closeAuth()">Close</button>
+</div>
+
+
+<script src="data.js"></script>
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
